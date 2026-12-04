@@ -6,6 +6,11 @@ def relu(z):
 
 
 def artificial_neuron(inputs, weights, bias):
+    if len(inputs) != len(weights):
+        raise ValueError(
+            "Inputs and weights must have the same length"
+        )
+
     z = 0
 
     for i in range(len(inputs)):
@@ -22,6 +27,4 @@ inputs = [2, 4, 5]
 weights = [3, 2, 1]
 bias = 2
 
-result = artificial_neuron(inputs, weights, bias)
-
-print(result)
+print(artificial_neuron(inputs, weights, bias))
