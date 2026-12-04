@@ -5,16 +5,23 @@ def relu(z):
         return 0
 
 
-def artificial_neuron(x1, x2, w1, w2, b):
-    z = x1 * w1 + x2 * w2 + b
+def artificial_neuron(inputs, weights, bias):
+    z = 0
+
+    for i in range(len(inputs)):
+        z += inputs[i] * weights[i]
+
+    z += bias
 
     output = relu(z)
 
     return output
 
 
-result = artificial_neuron(3, 5, 2, 3, -4)
+inputs = [2, 4, 5]
+weights = [3, 2, 1]
+bias = 2
+
+result = artificial_neuron(inputs, weights, bias)
 
 print(result)
-print(artificial_neuron(1, 1, 1, 1, -5))
-print(artificial_neuron(2, 2, 2, 2, 0))
