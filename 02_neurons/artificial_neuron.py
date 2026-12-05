@@ -1,4 +1,10 @@
 
+import math
+
+def tanh(z):
+    return math.tanh(z)
+
+
 def relu(z):
     if z > 0:
         return z
@@ -6,7 +12,10 @@ def relu(z):
         return 0
 
 
-def artificial_neuron(inputs, weights, bias):
+def sigmoid(z):
+    return 1 / (1 + math.exp(-z))
+
+def artificial_neuron(inputs, weights, bias, activation):
     if len(inputs) == 0:
         raise ValueError("Inputs must not be empty")
 
@@ -33,7 +42,7 @@ def artificial_neuron(inputs, weights, bias):
 
     z += bias
 
-    output = relu(z)
+    output = activation(z)
 
     return output
 
@@ -42,6 +51,6 @@ inputs = [2, 4, 5]
 weights = [3, 2, 1]
 bias = 2
 
-result = artificial_neuron(inputs, weights, bias)
-
-print(result)
+print(artificial_neuron(inputs, weights, bias, tanh))
+print(artificial_neuron(inputs, weights, bias, relu))
+print(artificial_neuron(inputs, weights, bias, sigmoid))
